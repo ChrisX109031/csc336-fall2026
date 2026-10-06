@@ -1,0 +1,70 @@
+<html>
+
+<head>
+    <title></title>
+</head>
+
+<body>
+    <div id="buttonDataDiv"> </div>
+    <div id="buttonsDiv"></div>
+    <input id="Input Element" type="text">
+
+    <script>
+        
+   let roomRootDiv = document.querySelector('#roomRoot');
+        let rooms = {
+            entry: {
+                name: "Entry-Room",
+                description: "This is where the game starts!",
+                linkedRooms: ["Classroom", "Gym"]
+            },
+            classroom: {
+                name: "Classroom",
+                description: "Rows of empty desks face a dusty chalkboard.",
+                linkedRooms: ["Entry", "Library"]
+            },
+            library: {
+                name: "Library",
+                description: "Tall shelves of books tower over you.",
+                linkedRooms: ["Classroom", "Gym"]
+            },
+            gym: {
+                name: "Gym",
+                description: "A basketball rolls slowly across the floor.",
+                linkedRooms: ["Library", "Entry"]
+            }
+        };
+
+        function visualizeRoom(room) {
+            roomRootDiv.innerHTML = "";   
+
+            let roomTitle = document.createElement("h1");
+            roomTitle.innerHTML = room.name;
+            roomRootDiv.append(roomTitle);
+
+            let descriptionP = document.createElement("p");
+            descriptionP.innerHTML = room.description;
+            roomRootDiv.append(descriptionP);
+
+            for (let i = 0; i < room.linkedRooms.length; i++) {
+                let linkedId = room.linkedRooms[i];
+                let navButton = document.createElement("button");
+                navButton.innerHTML = "Traveling to" + rooms[linkedId].name;
+                navButton.addEventListener("click", function () {
+                    navButtonClicked(linkedId);
+                });
+                roomRootDiv.append(navButton);
+            }
+        }
+
+        function navButtonClicked(roomId) {
+            currentRoom = rooms[roomId];
+            visualizeRoom(currentRoom);
+        }
+
+let currentRoom = rooms["entry"];
+visualizeRoom(currentRoom);
+    </script>
+</body>
+
+</html>
