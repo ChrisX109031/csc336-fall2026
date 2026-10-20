@@ -1,0 +1,51 @@
+body {
+    
+    font-family: sans-serif;
+    margin: 16px;
+}
+ 
+
+#layout {
+    display: flex;
+    gap: 24px;
+}
+ 
+#left {
+    flex: 1;
+}
+ 
+#right {
+    width: 250px;
+}
+ 
+#left input {
+    display: block;
+    margin-bottom: 8px;
+}
+ 
+#errorDiv {
+    color: red;
+}
+ 
+.product {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    border: 2px solid gray;
+    padding: 8px;
+    margin-bottom: 8px;
+}
+ 
+.product img {
+    width: 80px;
+    height: 80px;
+}
+
+.product.selected {
+    border-color: blue;
+    background: lightblue;
+}
+ 
+.total {
+    font-weight: bold;
+}
