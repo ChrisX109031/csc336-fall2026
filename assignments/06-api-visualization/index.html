@@ -1,0 +1,19 @@
+<html>
+    <head>
+        <script src="https://cdn.jsdelivr.net/npm/p5@2.3.4/lib/p5.min.js"></script>
+        <script src="./script.js"></script>
+        <link rel="stylesheet" href="./styles.css">
+    </head>
+    <body>
+        <h1>Pokemon Visualizer</h1>
+        <p class="subtitle">Data from PokeAPI decides each Pokemon's size, speed, and glow.</p>
+ 
+        <!-- typing a name or number and clicking will add the pokemon which makes a new API request -->
+        <div class="controls">
+            <input id="nameInput" placeholder="name or number (e.g. eevee)">
+            <button id="addBtn">Add Pokemon</button>
+            <button id="clearBtn">Clear</button>
+        </div>
+        <div id="message"></div>
+    </body>
+</html>
