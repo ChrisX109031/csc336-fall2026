@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Higher or Lower: Pokémon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Higher or Lower: Pokémon</h1>
+      <p class="streak"><span id="streak">0</span> in a row</p>
+    </header>
+
+    <section id="game">
+      <h2 id="question">Loading…</h2>
+      <div class="cards">
+        <div class="card" id="card-0">
+          <img id="img-0" alt="">
+          <h3 id="name-0"></h3>
+          <p class="value" id="value-0">?</p>
+          <button id="btn-0" disabled>Pick this one</button>
+        </div>
+        <div class="card" id="card-1">
+          <img id="img-1" alt="">
+          <h3 id="name-1"></h3>
+          <p class="value" id="value-1">?</p>
+          <button id="btn-1" disabled>Pick this one</button>
+        </div>
+      </div>
+      <p id="feedback" aria-live="polite"></p>
+    </section>
+
+    <section id="gameover" hidden>
+      <h2>Game over</h2>
+      <p>You got <strong id="final-score">0</strong> right in a row.</p>
+      <form id="score-form">
+        <input id="name-input" maxlength="20" placeholder="Your name" required>
+        <button type="submit" id="save-btn">Save score</button>
+      </form>
+      <p id="save-message" aria-live="polite"></p>
+      <button id="play-again">Play again</button>
+    </section>
+
+    <section id="leaderboard">
+      <h2>Top 10</h2>
+      <ol id="leaderboard-list"></ol>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
